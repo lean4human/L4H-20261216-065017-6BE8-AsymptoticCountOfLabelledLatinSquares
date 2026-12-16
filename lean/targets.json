@@ -11,28 +11,29 @@
   "schema": "mathesis.paper-targets.v1",
   "targets": {
     "proposition": {
-      "kind": "open-question",
+      "kind": "written-result",
       "state": "preparing",
       "target_digest": "a40a24647dc36cd04726df260ed2e9a88586f09a007064bf006e22486a43e8b7",
       "source": {
-        "revision": "da3b8b9ec9c42aaa9332a4b1a057b5ab789b917a",
+        "revision": "c7f60b841969dff2de6735a1750762a913fe1a13",
         "path": "README.md",
-        "sha256": "201e17dfd14b287efd4c70363755791294d11a701b9c808e076b705b709e5687",
+        "sha256": "aff7cb61e721f6e0fc375f3935e1b35f0f4f868cbf53c11af668dc03bc45d7af",
         "authors": [
-          "Paul Erdős"
+          "Daniel Alex Mineev",
+          "Devin (Cognition AI software agent)"
         ],
-        "locator": "Author archive PDF, printed page 11, in the paragraph beginning “Kaplansky and I proved”, after the discussion of asymptotic counts for rectangles.",
+        "locator": "Resolving Erdős Problem 725, Corollary 1.2 on page 2 and Remark 1.3 on page 3.",
         "prior_credit": "Erdős posed the enumeration problem in his 1981 paper. Dilan Steven Mejia stated the leading-order formula in his 2026 preprint and proved its equivalence to central-cut decoupling. Daniel Alex Mineev and Devin, a Cognition AI software agent, gave the written proof in Corollary 1.2 of Resolving Erdős Problem 725 and the corresponding Lean proof. The paper credits the Devin agents with producing the proof, formalization and manuscript under Mineev’s direction and review. The count specializes the definitions of the Formal Conjectures authors."
       },
       "reading": {
         "en": {
           "statement": "Erdős asked for an asymptotic formula for the number of Latin squares. Let $L(n)$ count the labelled Latin squares of order $n$. Prove that the explicit answer given by Mineev and Devin has relative error tending to zero.\n\n$$\\lim_{n\\to\\infty}\\frac{L(n)}{e^{5/6-n/2}\\,\\dfrac{(n!)^{3n}}{(n^2)!}}=1.$$",
-          "title": "Erdős’s asymptotic enumeration problem for labelled Latin squares",
+          "title": "Asymptotic count of labelled Latin squares",
           "value": "The formula determines the count up to a factor approaching one, including the multiplicative constant. The fixed labels specify exactly which squares are counted."
         },
         "zh": {
           "statement": "Erdős 问拉丁方的数目有怎样的渐近公式。记 $L(n)$ 为 $n$ 阶有标号拉丁方的数目。证明 Mineev 与 Devin 给出的下列显式公式的相对误差趋于零。\n\n$$\\lim_{n\\to\\infty}\\frac{L(n)}{e^{5/6-n/2}\\,\\dfrac{(n!)^{3n}}{(n^2)!}}=1.$$",
-          "title": "Erdős 的有标号拉丁方计数渐近问题",
+          "title": "有标号拉丁方的渐近计数公式",
           "value": "该公式保留乘法常数，给出比值趋于一的计数近似。固定行、列和符号的标号明确了每个计数对象。"
         }
       }
