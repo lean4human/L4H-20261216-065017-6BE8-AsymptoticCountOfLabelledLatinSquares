@@ -6,7 +6,7 @@ The portal freezes the statement below and registers the exact [Lean target](../
 
 ## Title
 
-    Erdős’s asymptotic enumeration problem for labelled Latin squares
+    Asymptotic count of labelled Latin squares
 
 ## Original statement
 
@@ -16,7 +16,7 @@ The portal freezes the statement below and registers the exact [Lean target](../
 
 ## Source or original work
 
-    Paul Erdős, On the combinatorial problems which I would most like to see solved, Combinatorica 1 (1981), 25–42. Author archive, PDF page 11, paragraph beginning “Kaplansky and I proved”.
+    Daniel Alex Mineev and Devin, Resolving Erdős Problem 725, Corollary 1.2. Paul Erdős recorded the enumeration problem on page 11 of his 1981 author-archive version.
 
 ## Definitions and assumptions
 
@@ -24,17 +24,19 @@ The portal freezes the statement below and registers the exact [Lean target](../
 
 ## Source attribution
 
-Authors: Paul Erdős
+Authors: Daniel Alex Mineev, Devin (Cognition AI software agent)
 
-Location: Author archive PDF, printed page 11, in the paragraph beginning “Kaplansky and I proved”, after the discussion of asymptotic counts for rectangles.
+Location: Resolving Erdős Problem 725, Corollary 1.2 on page 2 and Remark 1.3 on page 3.
+
+Registration kind: `written-result`
 
 Erdős posed the enumeration problem in his 1981 paper. Dilan Steven Mejia stated the leading-order formula in his 2026 preprint and proved its equivalence to central-cut decoupling. Daniel Alex Mineev and Devin, a Cognition AI software agent, gave the written proof in Corollary 1.2 of Resolving Erdős Problem 725 and the corresponding Lean proof. The paper credits the Devin agents with producing the proof, formalization and manuscript under Mineev’s direction and review. The count specializes the definitions of the Formal Conjectures authors.
 
-Previous manuscript commit: `6593702212e42dd963130a174ac1f16e17fb248c`
+Previous manuscript commit: `da3b8b9ec9c42aaa9332a4b1a057b5ab789b917a`
 
 ## 中文题名
 
-Erdős 的有标号拉丁方计数渐近问题
+有标号拉丁方的渐近计数公式
 
 ## 中文题面
 
@@ -48,4 +50,4 @@ $$\lim_{n\to\infty}\frac{L(n)}{e^{5/6-n/2}\,\dfrac{(n!)^{3n}}{(n^2)!}}=1.$$
 
 ## 中文来源说明
 
-Paul Erdős，《On the combinatorial problems which I would most like to see solved》，Combinatorica 第 1 卷（1981），25–42 页。作者存档 PDF 第 11 页，以“Kaplansky and I proved”开头的一段。
+Daniel Alex Mineev 与 Devin，《Resolving Erdős Problem 725》，推论 1.2。保罗·埃尔德什在 1981 年作者存档第 11 页提出了计数问题。
