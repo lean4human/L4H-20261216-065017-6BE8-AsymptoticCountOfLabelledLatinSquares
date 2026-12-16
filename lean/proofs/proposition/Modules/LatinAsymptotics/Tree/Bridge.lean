@@ -218,7 +218,7 @@ theorem msgLawP_rep {lam : ℝ} (h : 0 < lam) : ∀ j,
           integral_congr_ae (Filter.Eventually.of_forall fun y ↦ ?_))
         simp only [ellMap, ← scl_step h, Fin.sum_univ_succ, Fin.cons_zero, Fin.cons_succ,
           mul_add]
-      · refine ne_of_lt (lt_of_le_of_lt (tsum_le_tsum fun k ↦
+      · refine ne_of_lt (lt_of_le_of_lt (ENNReal.tsum_le_tsum fun k ↦
           lintegral_mono fun x ↦ (?_ : _ ≤ ENNReal.ofReal (poW lam k * B))) ?_)
         · rw [← ofReal_norm]
           exact ENNReal.ofReal_le_ofReal (hab k _)

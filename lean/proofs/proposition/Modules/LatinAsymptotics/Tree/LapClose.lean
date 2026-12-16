@@ -210,8 +210,8 @@ theorem Ulaw_close {L : ℝ} (hL : 0 ≤ L) (τ : ℝ) (ν ν' : Measure ℝ≥0
     [IsProbabilityMeasure ν'] {δ : ℝ≥0∞}
     (H : ∀ s, ∫⁻ l, ee τ (iv L (s + l)) ∂ν ≤ ∫⁻ l, ee τ (iv L (s + l)) ∂ν' + δ) :
     Lap (Ulaw L ν) τ ≤ Lap (Ulaw L ν') τ + ENNReal.ofReal L * δ := by
-  rw [Lap_Ulaw, Lap_Ulaw, ← tsum_poWe_mul hL, ← ENNReal.tsum_mul_right, ← tsum_add]
-  refine tsum_le_tsum fun k ↦ ?_
+  rw [Lap_Ulaw, Lap_Ulaw, ← tsum_poWe_mul hL, ← ENNReal.tsum_mul_right, ← ENNReal.tsum_add]
+  refine ENNReal.tsum_le_tsum fun k ↦ ?_
   have := sumI_close ν ν' (f := fun t ↦ ee τ (iv L t))
     ((measurable_ee_right τ).comp (measurable_iv L)) H k 0
   simp only [zero_add] at this

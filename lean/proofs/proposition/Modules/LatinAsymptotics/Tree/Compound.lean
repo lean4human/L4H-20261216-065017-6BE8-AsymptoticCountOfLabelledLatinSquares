@@ -31,13 +31,13 @@ theorem tsum_poWe_add {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) (c : ℕ → ℝ
     ∑' i, poWe x i * ∑' j, poWe y j * c (i + j) = ∑' k, poWe (x + y) k * c k := by
   set F : ℕ × ℕ → ℝ≥0∞ := fun p ↦ poWe x p.1 * poWe y p.2 * c (p.1 + p.2) with hF
   have e1 : ∑' i, poWe x i * ∑' j, poWe y j * c (i + j) = ∑' p, F p := by
-    rw [tsum_prod' (f := F)]
+    rw [ENNReal.tsum_prod' (f := F)]
     refine tsum_congr fun i ↦ ?_
     rw [← ENNReal.tsum_mul_left]
     exact tsum_congr fun j ↦ by simp [hF, mul_assoc]
   obtain ⟨eqv, heqv⟩ : ∃ e : (Σ n : ℕ, antidiagonal n) ≃ ℕ × ℕ,
       e = Finset.HasAntidiagonal.sigmaAntidiagonalEquivProd := ⟨_, rfl⟩
-  rw [e1, ← eqv.tsum_eq F, tsum_sigma' (f := fun c ↦ F (eqv c))]
+  rw [e1, ← eqv.tsum_eq F, ENNReal.tsum_sigma' (fun p ↦ F (eqv p))]
   refine tsum_congr fun k ↦ ?_
   rw [tsum_fintype, poWe_add hx hy, sum_mul, ← sum_coe_sort (antidiagonal k)]
   refine sum_congr rfl fun p _ ↦ ?_

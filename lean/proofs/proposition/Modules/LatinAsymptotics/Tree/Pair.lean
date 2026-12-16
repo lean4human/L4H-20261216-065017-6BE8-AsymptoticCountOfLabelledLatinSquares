@@ -84,7 +84,7 @@ theorem parentU_const {E E' : Type*} [MeasurableSpace E] [MeasurableSpace E'] {l
     parentU lam κ (fun _ _ ↦ c) = Measure.dirac c := by
   refine Measure.ext fun s hs ↦ ?_
   rw [parentU, Measure.sum_apply _ hs]
-  simp only [smul_apply, Measure.map_const, measure_univ, one_smul, smul_eq_mul]
+  simp only [Measure.smul_apply, Measure.map_const, measure_univ, one_smul, smul_eq_mul]
   rw [ENNReal.tsum_mul_right, poWe_tsum h, one_mul]
 
 theorem parentD_const {E E' : Type*} [MeasurableSpace E] [MeasurableSpace E'] {lam : ℝ}
@@ -92,7 +92,7 @@ theorem parentD_const {E E' : Type*} [MeasurableSpace E] [MeasurableSpace E'] {l
     (c : E') : parentD lam κU κD (fun _ _ ↦ c) = Measure.dirac c := by
   refine Measure.ext fun s hs ↦ ?_
   rw [parentD, Measure.sum_apply _ hs]
-  simp only [smul_apply, Measure.map_const, measure_univ, one_smul, smul_eq_mul]
+  simp only [Measure.smul_apply, Measure.map_const, measure_univ, one_smul, smul_eq_mul]
   rw [ENNReal.tsum_mul_right, poWe_tsum h, one_mul]
 
 theorem pi_snd {lam : ℝ} (h : 0 ≤ lam) : ∀ j,

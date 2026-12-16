@@ -68,7 +68,7 @@ theorem ae_csum_ne_top (mu : ℝ) (κ : Measure ℝ≥0∞) [IsProbabilityMeasur
     (measurable_one.indicator (measurableSet_singleton _))
   rw [lintegral_indicator_one (measurableSet_singleton _)] at this
   rw [this]
-  refine tsum_eq_zero_iff.2 fun k ↦ mul_eq_zero.2 (Or.inr ?_)
+  refine ENNReal.tsum_eq_zero.2 fun k ↦ mul_eq_zero.2 (Or.inr ?_)
   unfold sumI
   have hmeas : Measurable fun y : Fin k → ℝ≥0∞ ↦ ({∞} : Set ℝ≥0∞).indicator (1 : ℝ≥0∞ → ℝ≥0∞) (∑ i, y i) :=
     (measurable_one.indicator (measurableSet_singleton _)).comp (measurable_finSum k)

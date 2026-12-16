@@ -120,7 +120,7 @@ noncomputable def rhoP (lam : ℝ) (h : 0 ≤ lam) (j : ℕ) : ProbabilityMeasur
   ⟨(2 : ℝ≥0∞)⁻¹ • nuMix lam j, by
     obtain ⟨h1, h2⟩ := nu_prob h j
     constructor
-    rw [smul_apply, nuMix, add_apply, measure_univ, measure_univ,
+    rw [Measure.smul_apply, nuMix, Measure.add_apply, measure_univ, measure_univ,
       one_add_one_eq_two, smul_eq_mul]
     exact ENNReal.inv_mul_cancel (by simp) (by simp)⟩
 

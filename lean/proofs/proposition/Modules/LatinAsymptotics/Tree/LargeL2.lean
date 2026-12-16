@@ -229,7 +229,7 @@ theorem Gd_zero_le {lam : ℝ} (h : 0 < lam) :
       simp [ENNReal.div_zero, h]
     simp only [this, ee_top, mul_zero, zero_mul, lintegral_zero]
   rw [z, zero_add]
-  refine tsum_le_tsum fun k ↦ ?_
+  refine ENNReal.tsum_le_tsum fun k ↦ ?_
   have hk : (0 : ℝ) < ((k + 1 : ℕ) : ℝ) := by positivity
   have hu : 0 < lam / ((k + 1 : ℕ) : ℝ) := div_pos h hk
   have e : ∀ τ : ℝ, ee τ (ENNReal.ofReal lam / ((k + 1 : ℕ) : ℝ≥0∞))

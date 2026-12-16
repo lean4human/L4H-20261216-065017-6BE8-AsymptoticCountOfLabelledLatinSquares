@@ -237,8 +237,9 @@ theorem score_sum {κU κD : Measure (ℝ≥0∞ × ℝ≥0∞)} [IsProbabilityM
     have R := lintegral2_add κU (iid κD k) g1 (fun p ↦
         ∑ i : Fin k, ψ2 p.1 (p.2 i) (∑ l ∈ univ.erase i, (p.2 l).1))
     exact L.ge.trans (hs'.trans R.le)
-  rw [← E1, ← E2, ← E3, ← E4, ← E5, ← tsum_add, ← tsum_add, ← tsum_add]
-  refine tsum_le_tsum fun k ↦ ?_
+  rw [← E1, ← E2, ← E3, ← E4, ← E5,
+    ← ENNReal.tsum_add, ← ENNReal.tsum_add, ← ENNReal.tsum_add]
+  refine ENNReal.tsum_le_tsum fun k ↦ ?_
   rw [← mul_add, ← mul_add, ← mul_add]
   exact mul_le_mul_right (key k) _
 

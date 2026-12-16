@@ -27,7 +27,7 @@ theorem csum_one_le (h : ℝ) (ν : Measure ℝ≥0∞) [IsProbabilityMeasure ν
   have : sumI ν 1 g = ∫⁻ l, g l ∂ν := by
     rw [sumI_succ ν 0 hg]; simp [sumI_zero]
   rw [← this]
-  exact le_tsum (fun k ↦ poWe h k * sumI ν k g) 1
+  exact ENNReal.le_tsum (f := fun k ↦ poWe h k * sumI ν k g) 1
 
 section
 variable {lam h : ℝ} {ν : Measure ℝ≥0∞}
