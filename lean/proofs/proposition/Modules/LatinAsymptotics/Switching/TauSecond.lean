@@ -91,7 +91,7 @@ private theorem tau2_residual_bound {n p s J q e ξ ξ₁ ξ₂ ζ R : ℝ}
       _ ≤ _ := by
         have h := abs_sub (-(n * p * J * ξ)) (n * s * J * (ξ₁ + ξ₂))
         rw [abs_neg] at h
-        exact add_le_add_right h _
+        exact add_le_add_left h _
   calc |R| * q ≤
       (|n * p * J * ξ| + |n * s * J * (ξ₁ + ξ₂)| + |n * s * p * J * ζ|) * q :=
         mul_le_mul_of_nonneg_right htriangle hq0

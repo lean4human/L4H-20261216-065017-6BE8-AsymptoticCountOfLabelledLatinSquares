@@ -92,7 +92,7 @@ theorem Consistent.parent {κU κD : Measure E} [IsProbabilityMeasure κU]
     simp only [not_not]
     rw [← lintegral_indicator_one hm,
       lintegral_parentD lam κU κD hg (measurable_one.indicator hm)]
-    refine tsum_eq_zero_iff.2 fun k ↦ mul_eq_zero_of_right _ ?_
+    refine ENNReal.tsum_eq_zero.2 fun k ↦ mul_eq_zero_of_right _ ?_
     refine (lintegral_eq_zero_iff' ?_).2 ?_
     · exact (Measurable.lintegral_prod_right' ((measurable_one.indicator hm).comp
         ((hg _).comp (measurable_finCons k)))).aemeasurable

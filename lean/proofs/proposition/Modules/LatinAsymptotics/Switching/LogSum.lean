@@ -121,7 +121,7 @@ private theorem logRatio_initial_error {n d m s lam E tt : ℝ}
     _ ≤ lam ^ 2 * E / (s * s) :=
         div_le_div_of_nonneg_left (by positivity) (mul_pos hs0 hs0)
           (mul_le_mul_of_nonneg_right (by linarith only [hs]) hs0.le)
-    _ = lam ^ 2 * E / s ^ 2 := by rw [pow_two]
+    _ = lam ^ 2 * E / s ^ 2 := by rw [← pow_two s]
     _ ≤ lam ^ 4 * E ^ 2 / s ^ 2 := div_le_div_of_nonneg_right hnum (by positivity)
     _ ≤ 4 * (lam ^ 4 * E ^ 2 / s ^ 2) := le_mul_of_one_le_left (by positivity) (by norm_num)
     _ = 4 * lam ^ 4 * E ^ 2 / s ^ 2 := by ring
@@ -228,7 +228,7 @@ private theorem logRatio_term {n : ℕ} (hn : 3 ≤ n) {d m s lam E : ℝ}
     calc _ ≤ |tt - rho| + |tt * x' / (1 + x')| := abs_sub _ _
       _ ≤ _ := by
         rw [abs_of_nonneg hfrac0]
-        exact add_le_add_left hfrac _
+        exact add_le_add_right hfrac _
   have hJd : 0 ≤ (J : ℝ) / d * lam := by positivity
   have hxy : |lam * r J - 1 - J * (m / (d * s ^ 2))| ≤ 4 * lam ^ 4 * E ^ 2 / s ^ 2 := by
     rw [ident, abs_mul, abs_of_nonneg hJd]
