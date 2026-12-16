@@ -26,14 +26,18 @@ theorem poWe_tsum {lam : ℝ} (h : 0 ≤ lam) : ∑' k, poWe lam k = 1 := by
   rw [← ENNReal.ofReal_tsum_of_nonneg (poW_nonneg h) (poW_summable lam), poW_tsum,
     ENNReal.ofReal_one]
 
+private theorem weighted_map_univ (c : ℝ≥0∞) (μ : Measure E) [IsProbabilityMeasure μ]
+    {f : E → E'} (hf : Measurable f) : (c • μ.map f) Set.univ = c := by
+  rw [Measure.smul_apply c (μ.map f) Set.univ, smul_eq_mul,
+    Measure.map_apply hf MeasurableSet.univ, Set.preimage_univ, measure_univ, mul_one]
+
 instance parentU_prob {lam : ℝ} [Fact (0 ≤ lam)] (κD : Measure E) [IsProbabilityMeasure κD]
     (g : ∀ k, (Fin k → E) → E') [hg : Fact (∀ k, Measurable (g k))] :
     IsProbabilityMeasure (parentU lam κD g) := by
   refine ⟨?_⟩
   rw [parentU, Measure.sum_apply _ MeasurableSet.univ]
-  have : ∀ k, (poWe lam k • (iid κD k).map (g k)) Set.univ = poWe lam k := fun k ↦ by
-    rw [smul_apply, Measure.map_apply (hg.out k) MeasurableSet.univ]
-    simp
+  have : ∀ k, (poWe lam k • (iid κD k).map (g k)) Set.univ = poWe lam k := fun k ↦
+    weighted_map_univ (poWe lam k) (iid κD k) (hg.out k)
   simp_rw [this]
   exact poWe_tsum Fact.out
 
@@ -46,8 +50,7 @@ instance parentD_prob {lam : ℝ} [Fact (0 ≤ lam)] (κU κD : Measure E) [IsPr
       fun p ↦ g (k + 1) (Fin.cons p.1 p.2)) Set.univ = poWe lam k := fun k ↦ by
     have hm : Measurable fun p : E × (Fin k → E) ↦ g (k + 1) (Fin.cons p.1 p.2) :=
       (hg.out _).comp (measurable_finCons k)
-    rw [smul_apply, Measure.map_apply hm MeasurableSet.univ]
-    simp
+    exact weighted_map_univ (poWe lam k) (κU.prod (iid κD k)) hm
   simp_rw [this]
   exact poWe_tsum Fact.out
 
