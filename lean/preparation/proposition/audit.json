@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Lean 文件允许 n=0 的定义，任何单独初值均不影响 atTop 渐近式。",
+      "clause": "size-domain",
+      "conclusion": "两种自然数取值起点产生同一个无穷远的比值极限。",
+      "definitions": "矩阵的行、列和符号集都使用同一个阶数 n 来确定其有限大小。",
+      "dependencies": "使用 Mathlib 自然数的 atTop 与最终条件来对应题面的正整数范围。",
+      "hypotheses": "此处只要求阶数取正整数，正性在自然数的 atTop 上最终成立。",
+      "nonvacuity": "正阶数可任意增大，也在自然数滤子上形成无界的最终范围。",
+      "quantifiers": "阶数沿正整数趋于无穷。Lean 沿自然数的 atTop 取极限，正性是最终条件。",
+      "scope_and_credit": "Mineev 与 Devin 的推论 1.2 采用同一趋于无穷的方阵阶数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "一阶方阵只有一个条目且必为唯一符号。零阶条件可作自然空延拓。",
+      "clause": "latin-square-definition",
+      "conclusion": "每个符号在每行和每列都恰好出现一次，与两种语言的方阵定义一致。",
+      "definitions": "矩阵类型是 Fin n → Fin n → Fin n，行函数和列函数均从 Fin n 到 Fin n。",
+      "dependencies": "依赖有限等势集合上的单射与双射等价，以及固定符号编号的一一对应。",
+      "hypotheses": "定义只要求给定方阵具有行、列单射。有限定义域和值域大小相同，单射等价于双射。",
+      "nonvacuity": "每个正整数 n 都有循环拉丁方，其条目可取行列下标模 n 的和。",
+      "quantifiers": "Lean 对每一行 i 和每一列 j 分别要求单射，覆盖全部行和列。",
+      "scope_and_credit": "专门化 Formal Conjectures 的 IsLatinRectangle 到方阵，与论文第 2 页的方阵对象相符。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "对 n≥1，每列在前 n−1 行缺一个符号，每个符号出现 n−1 次且分布在不同列，因此补行唯一。",
+      "clause": "labelled-square-count",
+      "conclusion": "所得 L(n) 与上游 Erdos725.L n n 对应，统计论文中的有标号拉丁方总数。",
+      "definitions": "Nat.card 的输入是满足拉丁方谓词的矩阵子类型，每个元素由对应位置的条目决定。",
+      "dependencies": "使用 Nat.card、Fin n 和行列单射定义。纸面补行对应论文注 1.3。",
+      "hypotheses": "计数固定所有标号，采用有序行列并以逐项相等判定同一个矩阵。",
+      "nonvacuity": "给定阶数的数组类型有限。循环拉丁方给出一个被计数的对象，补行与删末行互为逆。",
+      "quantifiers": "对每个阶数枚举全部满足条件的数组，行、列及符号集均有固定标号。",
+      "scope_and_credit": "论文 L(n,n) 与固定上游定义沿用同一标号计数。冻结文件保留 Formal Conjectures 作者署名。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "把 k=n−1 代入论文 Φ 得到 F(n) exp(−1/(3n))，其比值趋于一。k=n 的直接代入给出系数 exp(−1/2)。",
+      "clause": "explicit-multiplicative-asymptotic",
+      "conclusion": "两种语言的显示公式与冻结目标逐项对应，包括 5/6、负的 n/2、幂次 3n 和分母 (n²)!。",
+      "definitions": "指数中的除法在实数中进行。阶乘在自然数中求值后转入实数，幂次是自然数 3n。",
+      "dependencies": "固定论文第 22 页定理 10.1 和第 23 页结证提供书面证明，Palomar 机械报告核验上游方阵声明。",
+      "hypotheses": "比较函数各因子为正，可在所有阶数取比值，渐近等价适用比值趋于一的判据。",
+      "nonvacuity": "指定比较函数和乘法极限确定了渐近常数。即便改变一个固定正倍数，也会改变比值的极限。",
+      "quantifiers": "公式沿全部正整数阶数趋于无穷。冻结目标按自然数滤子 atTop 表达该极限。",
+      "scope_and_credit": "完整方阵公式归功于 Mineev 与 Devin 的书面和 Lean 证明。Mejia 提出同一首阶公式并给出中央切分等价。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "70abc6b59b2bbeaeacfc7c4eb67e9deb45dc4baa0c1ebb5a5c4267d73eec631b",
+  "repository": "lean4human/L4H-20261216-065017-6BE8-AsymptoticCountOfLabelledLatinSquares",
+  "reviewer_operation": "site-review-DZmskQvaslgFam3CStAciCpJUIU5uMez317yUS_HmCE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Mineev 与 Devin 的固定论文第 2 页推论 1.2、第 3 页注 1.3、第 22 页定理 10.1 和第 23 页结证完整覆盖冻结目标。前 n−1 行中每符号恰出现于 n−1 个不同列，按列缺失符号恰组成一行，故 L(n,n)=L(n−1,n)。将 k=n−1 代入 Φ 时，(n−k)!=1 且 ((n−k)n)!=n!，阶乘幂次相加为 3n，指数为 5/6−n/2−1/(3n)。末项趋于零，给出稿中的乘法渐近。固定上游声明以同一 Mathlib 渐近等价关系证明该公式，计数定义在方阵端点与冻结计数相同。1981 年第 11 页记录的是寻求渐近式的历史问题，当年的陈述未指定公式，本版的具体命题取自 2026 年书面解答。",
+  "source_digest": "aff7cb61e721f6e0fc375f3935e1b35f0f4f868cbf53c11af668dc03bc45d7af",
+  "target_id": "proposition"
+}
