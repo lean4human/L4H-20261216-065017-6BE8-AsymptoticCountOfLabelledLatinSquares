@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$ range over the positive integers.",
+      "id": "size-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (fun n : ℕ ↦ (ErdosLatinSquares.count n : ℝ)) ~[atTop] ErdosLatinSquares.asymptotic",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A Latin square of order $n$ is an $n\\times n$ array in which every row and column contains each of the symbols $1,\\ldots,n$ exactly once.",
+      "id": "latin-square-definition",
+      "lean_fragment": "abbrev ErdosLatinSquares.IsLatinSquare {n : ℕ} (M : Fin n → Fin n → Fin n) : Prop :=\n  (∀ i, Function.Injective (M i)) ∧ ∀ j, Function.Injective fun i ↦ M i j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $L(n)$ count the labelled Latin squares of order $n$.",
+      "id": "labelled-square-count",
+      "lean_fragment": "noncomputable def ErdosLatinSquares.count (n : ℕ) : ℕ :=\n  Nat.card {M : Fin n → Fin n → Fin n // ErdosLatinSquares.IsLatinSquare M}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the explicit answer given by Mineev and Devin has relative error tending to zero.\n\n$$\\lim_{n\\to\\infty}\\frac{L(n)}{e^{5/6-n/2}\\,\\dfrac{(n!)^{3n}}{(n^2)!}}=1.$$",
+      "id": "explicit-multiplicative-asymptotic",
+      "lean_fragment": "noncomputable def ErdosLatinSquares.asymptotic (n : ℕ) : ℝ :=\n  Real.exp (5 / 6 - (n : ℝ) / 2) * (n.factorial : ℝ) ^ (3 * n)\n    / (((n * n).factorial : ℕ) : ℝ)\n\n/-- The relative error in the explicit asymptotic count tends to zero. -/\ndef wishpool_target_prop : Prop :=\n  (fun n : ℕ ↦ (ErdosLatinSquares.count n : ℝ)) ~[atTop] ErdosLatinSquares.asymptotic",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-c7f60b841969dff2de6735a1750762a913fe1a13",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition counts each labelled array once and expresses Corollary 1.2 as an asymptotic equivalence. The references point to the written proof and the independently checked upstream Lean theorem.",
+      "credit": "Paul Erdős raised the enumeration question in his 1981 paper. Dilan Steven Mejia stated the leading formula and proved its equivalence to central-cut decoupling. Daniel Alex Mineev and Devin gave the proof. The paper credits the Devin agents with writing the proof, Lean formalization and manuscript under Mineev’s direction and review. The counting definitions are adapted from the Formal Conjectures authors.",
+      "motivation": "How many Latin squares are there when the row, column and symbol labels are fixed? The asymptotic formula gives a multiplicative approximation whose relative error tends to zero.",
+      "statement": "Erdős asked for an asymptotic formula for the number of Latin squares. Let $L(n)$ count the labelled Latin squares of order $n$. Prove that the explicit answer given by Mineev and Devin has relative error tending to zero.\n\n$$\\lim_{n\\to\\infty}\\frac{L(n)}{e^{5/6-n/2}\\,\\dfrac{(n!)^{3n}}{(n^2)!}}=1.$$",
+      "title": "Asymptotic count of labelled Latin squares"
+    },
+    "zh": {
+      "contribution": "冻结命题逐个计数有标号方阵，将推论 1.2 表述为乘法渐近等价。引文分别定位书面证明和经独立检查的上游 Lean 定理。",
+      "credit": "保罗·埃尔德什于 1981 年提出计数问题。Dilan Steven Mejia 写出首阶公式并证明它与中央切分解耦等价。Daniel Alex Mineev 与 Devin 给出证明。论文说明 Devin 代理在 Mineev 的指导和审阅下完成了证明、Lean 形式化和论文。计数定义改自 Formal Conjectures 作者的定义。",
+      "motivation": "固定行、列和符号的标号后，随阶数增大，拉丁方有多少个？这个渐近式给出乘法近似，计数与公式的比值趋于一。",
+      "statement": "Erdős 问拉丁方的数目有怎样的渐近公式。记 $L(n)$ 为 $n$ 阶有标号拉丁方的数目。证明 Mineev 与 Devin 给出的下列显式公式的相对误差趋于零。\n\n$$\\lim_{n\\to\\infty}\\frac{L(n)}{e^{5/6-n/2}\\,\\dfrac{(n!)^{3n}}{(n^2)!}}=1.$$",
+      "title": "有标号拉丁方的渐近计数公式"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-065017-6BE8-AsymptoticCountOfLabelledLatinSquares",
+  "review_scope": {
+    "boundary_cases": "对 n≥1，删去固定的最后一行与依列补行互逆。取 n−1 行时乘法修正因子 exp(−1/(3n)) 趋于一。形式定义也可用于 n=0，该单点无碍极限。",
+    "correspondence": {
+      "conclusion": "计数转换到实数，比较函数为 exp(5/6 − n/2) 乘以 (n!) 的 3n 次方并除以 (n²)!。比较函数处处为正，渐近等价即比值趋于一。",
+      "correspondence": "冻结计数把上游矩形计数的两个维度都取为 n。固定 Solution.lean 的 latinSquares 声明直接断言该方阵计数与同一比较函数在 atTop 下渐近等价。",
+      "definitions": "行、列、符号用三个有固定标号的 Fin n 表示。行与列分别单射，在相同大小的有限集合上等价于每行每列恰出现每个符号一次。Nat.card 对满足条件的矩阵子类型计数。",
+      "hypotheses": "自然数阶数沿 atTop 趋于无穷，最终为正，与双语题面按正整数取极限一致。推论应用于所有趋于无穷的阶数。",
+      "reviewer": "site-review-DZmskQvaslgFam3CStAciCpJUIU5uMez317yUS_HmCE",
+      "scope": "登记目标为已发表的方阵乘法渐近公式。Erdős 1981 年第 11 页的求式问提供历史出处。Mejia 的中央切分等价提供背景。",
+      "source_statement": "固定论文第 2 页推论 1.2 给出有标号拉丁方的显式渐近式。第 3 页注 1.3 给出唯一补行和端点代换，第 22 页定理 10.1 及第 23 页结证给出完整书面论证。"
+    },
+    "dependencies": "冻结文件导入 Mathlib，使用有限类型的基数、阶乘、实指数和滤子的渐近等价。完整文献解答见固定论文和 Palomar 登记的独立方阵声明。",
+    "domains": "正整数阶数在自然数的 atTop 滤子上最终成立。Fin n 的编号可逐一对应到题面的 1 至 n，计数转入实数后取极限。",
+    "nonvacuity": "每个正阶可用行列下标模 n 相加构造一个拉丁方。阶乘与指数均为正，故比值有定义，且极限为一确定了乘法常数。",
+    "preparer": "site-publication-c7f60b841969dff2de6735a1750762a913fe1a13",
+    "reviewer": "site-review-DZmskQvaslgFam3CStAciCpJUIU5uMez317yUS_HmCE",
+    "source_sha256": "aff7cb61e721f6e0fc375f3935e1b35f0f4f868cbf53c11af668dc03bc45d7af",
+    "target_digest": "a40a24647dc36cd04726df260ed2e9a88586f09a007064bf006e22486a43e8b7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel Alex Mineev",
+      "Devin (Cognition AI software agent)"
+    ],
+    "locator": "Resolving Erdős Problem 725, Corollary 1.2 on page 2 and Remark 1.3 on page 3.",
+    "path": "README.md",
+    "prior_credit": "Erdős posed the enumeration problem in his 1981 paper. Dilan Steven Mejia stated the leading-order formula in his 2026 preprint and proved its equivalence to central-cut decoupling. Daniel Alex Mineev and Devin, a Cognition AI software agent, gave the written proof in Corollary 1.2 of Resolving Erdős Problem 725 and the corresponding Lean proof. The paper credits the Devin agents with producing the proof, formalization and manuscript under Mineev’s direction and review. The count specializes the definitions of the Formal Conjectures authors.",
+    "revision": "c7f60b841969dff2de6735a1750762a913fe1a13",
+    "sha256": "aff7cb61e721f6e0fc375f3935e1b35f0f4f868cbf53c11af668dc03bc45d7af"
+  },
+  "source_digest": "aff7cb61e721f6e0fc375f3935e1b35f0f4f868cbf53c11af668dc03bc45d7af",
+  "sources": {
+    "README.md": {
+      "sha256": "aff7cb61e721f6e0fc375f3935e1b35f0f4f868cbf53c11af668dc03bc45d7af"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\n/-!\nThe count specializes `Erdos725.IsLatinRectangle` and `Erdos725.L` of the\nFormal Conjectures authors (ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8) to\nsquare arrays. The asymptotic formula is that of `Erdos725Target.latinSquares`\nin Mineev and Devin's solution (0f1d00c1d0d34ea2a5dfd5a6c66296522272620c).\n-/\n\nopen Filter Asymptotics\n\n/-- Each row and each column of the array is a permutation of the symbols. -/\nabbrev ErdosLatinSquares.IsLatinSquare {n : ℕ} (M : Fin n → Fin n → Fin n) : Prop :=\n  (∀ i, Function.Injective (M i)) ∧ ∀ j, Function.Injective fun i ↦ M i j\n\n/-- Count the arrays with fixed row, column and symbol labels. -/\nnoncomputable def ErdosLatinSquares.count (n : ℕ) : ℕ :=\n  Nat.card {M : Fin n → Fin n → Fin n // ErdosLatinSquares.IsLatinSquare M}\n\n/-- The explicit positive comparison function in Mineev and Devin's Corollary 1.2. -/\nnoncomputable def ErdosLatinSquares.asymptotic (n : ℕ) : ℝ :=\n  Real.exp (5 / 6 - (n : ℝ) / 2) * (n.factorial : ℝ) ^ (3 * n)\n    / (((n * n).factorial : ℕ) : ℝ)\n\n/-- The relative error in the explicit asymptotic count tends to zero. -/\ndef wishpool_target_prop : Prop :=\n  (fun n : ℕ ↦ (ErdosLatinSquares.count n : ℝ)) ~[atTop] ErdosLatinSquares.asymptotic\n",
+    "state": "preparing",
+    "target_digest": "a40a24647dc36cd04726df260ed2e9a88586f09a007064bf006e22486a43e8b7"
+  },
+  "target_id": "proposition"
+}
