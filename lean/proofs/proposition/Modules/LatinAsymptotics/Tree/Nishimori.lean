@@ -166,10 +166,17 @@ theorem nishimori_core (κU κD : Measure E) [IsProbabilityMeasure κU] [IsProba
     rw [e2, e3, e4, e5]
     ring
   simp_rw [key]
-  rw [tsum_eq_zero_add' (f := fun k ↦ poWe lam k
-    * ∫⁻ y, F k y * (if ∑ i, L (y i) = 0 then 0 else 1) ∂iid κD k) CompleteLattice.summable]
-  simp only [Finset.univ_eq_empty, Finset.sum_empty, ite_true, mul_zero, lintegral_zero, zero_add]
+  let a : ℕ → ℝ≥0∞ := fun k ↦
+    ∫⁻ y, F k y * (if ∑ i, L (y i) = 0 then 0 else 1) ∂iid κD k
+  change (∑' k, poWe lam k * (ENNReal.ofReal lam * ((k : ℝ≥0∞) + 1)⁻¹ * a (k + 1))) =
+    ∑' k, poWe lam k * a k
+  have hzero : a 0 = 0 := by
+    simp only [a, Finset.univ_eq_empty, Finset.sum_empty, ite_true, mul_zero, lintegral_zero]
+  have hshift : (∑' k, poWe lam k * a k) = ∑' k, poWe lam (k + 1) * a (k + 1) := by
+    rw [tsum_eq_zero_add' (f := fun k ↦ poWe lam k * a k) ENNReal.summable,
+      hzero, mul_zero, zero_add]
+  rw [hshift]
   refine tsum_congr fun k ↦ ?_
-  rw [← mul_assoc, ← mul_assoc, mul_assoc (poWe lam k), poWe_succ hlam]
+  rw [← mul_assoc, poWe_succ hlam]
 
 end LatinAsymptotics

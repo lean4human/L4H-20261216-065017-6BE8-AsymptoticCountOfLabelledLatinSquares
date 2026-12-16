@@ -76,7 +76,7 @@ theorem mecke_ind {lam : ℝ} (h : 0 ≤ lam) (κ : Measure E) [IsProbabilityMea
     measurable_sumI (κ.map s) k hψ
   simp_rw [lintegral_csum lam (κ.map s) (hψm _)]
   rw [lintegral_tsum fun k ↦ ((hm k).const_mul _).aemeasurable,
-    tsum_eq_zero_add' CompleteLattice.summable, ← ENNReal.tsum_mul_left]
+    tsum_eq_zero_add' ENNReal.summable, ← ENNReal.tsum_mul_left]
   simp only [univ_eq_empty, sum_empty, lintegral_zero, mul_zero, zero_add]
   refine tsum_congr fun k ↦ ?_
   rw [step k, ← poWe_succ h k, lintegral_const_mul _ (hm k)]

@@ -53,7 +53,7 @@ theorem mecke {lam : ℝ} (h : 0 ≤ lam) (κ : Measure ℝ≥0∞) [IsProbabili
   have z : sumI κ 0 (fun s ↦ s * f s) = 0 := by simp [sumI_zero]
   have e3 : ∫⁻ s, s * f s ∂csum lam κ = ∑' k, poWe lam k * sumI κ k fun s ↦ s * f s :=
     lintegral_csum lam κ (f := fun s ↦ s * f s) (measurable_id.mul hf)
-  rw [e2, e3, tsum_eq_zero_add' CompleteLattice.summable, ← ENNReal.tsum_mul_left]
+  rw [e2, e3, tsum_eq_zero_add' ENNReal.summable, ← ENNReal.tsum_mul_left]
   rw [z, mul_zero, zero_add]
   refine tsum_congr fun k ↦ ?_
   rw [sumI_mul_succ κ k hf, ← poWe_succ h k, lintegral_const_mul _ (measurable_sumI κ k hm)]

@@ -245,7 +245,7 @@ theorem Gs_large {lam : ℝ} (h : 1 ≤ lam) :
             exact Bq_le h0 k
       _ ≤ ∑' k : ℕ, poWe lam k * ENNReal.ofReal (RB lam k) := by
           rw [tsum_eq_zero_add' (f := fun k : ℕ ↦ poWe lam k * ENNReal.ofReal (RB lam k))
-            CompleteLattice.summable]
+            ENNReal.summable]
           exact le_add_self
       _ = ∑' k : ℕ, ENNReal.ofReal (poW lam k * RB lam k) :=
           tsum_congr fun k ↦ (ENNReal.ofReal_mul (poW_nonneg h0.le k)).symm

@@ -222,7 +222,7 @@ theorem Gd_zero_le {lam : ℝ} (h : 0 < lam) :
       poWe lam k * ee τ (ENNReal.ofReal lam / k) * ENNReal.ofReal (gB lam τ) := fun k ↦
     (measurable_const.mul (measurable_ee.comp (measurable_id.prodMk measurable_const))).mul
       (ENNReal.measurable_ofReal.comp (measurable_gB lam))
-  rw [lintegral_tsum fun k ↦ (hm k).aemeasurable, tsum_eq_zero_add' CompleteLattice.summable]
+  rw [lintegral_tsum fun k ↦ (hm k).aemeasurable, tsum_eq_zero_add' ENNReal.summable]
   have z : ∫⁻ τ in Ioi (0 : ℝ),
       poWe lam 0 * ee τ (ENNReal.ofReal lam / (0 : ℕ)) * ENNReal.ofReal (gB lam τ) = 0 := by
     have : ENNReal.ofReal lam / ((0 : ℕ) : ℝ≥0∞) = ∞ := by
